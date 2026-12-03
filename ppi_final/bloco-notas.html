@@ -1,0 +1,132 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Bloco de Notas</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background-color: lightblue;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .caixa {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            width: 350px;
+        }
+
+        h1 {
+            color: navy;
+            text-align: center;
+        }
+
+        textarea {
+            width: 100%;
+            height: 80px;
+            box-sizing: border-box;
+            padding: 10px;
+        }
+
+        button {
+            padding: 8px;
+            margin-top: 10px;
+            border: none;
+            cursor: pointer;
+        }
+
+        .salvar {
+            background-color: lightgreen;
+        }
+
+        li {
+            margin: 10px 0;
+            overflow-wrap: anywhere;
+        }
+
+        li button {
+            background-color: lightcoral;
+            margin-left: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="caixa">
+
+        <h1>Bloco de Notas</h1>
+
+        <textarea id="texto" placeholder="Escreva..."></textarea>
+
+        <button class="salvar" onclick="adicionar()">Salvar anotação</button>
+
+        <h3>Minhas anotações</h3>
+
+        <ul id="lista"></ul>
+
+    </div>
+
+    <script>
+        let anotacoes = JSON.parse(localStorage.getItem("anotacoes")) || [];
+
+        function salvar() {
+            localStorage.setItem("anotacoes", JSON.stringify(anotacoes));
+        }
+
+        function mostrar() {
+            let lista = document.getElementById("lista");
+
+            lista.innerHTML = "";
+
+            anotacoes.forEach(function(anotacao, indice) {
+                let item = document.createElement("li");
+                let botao = document.createElement("button");
+
+                item.textContent = anotacao;
+
+                botao.textContent = "Excluir";
+
+                botao.onclick = function() {
+                    remover(indice);
+                };
+
+                item.appendChild(botao);
+                lista.appendChild(item);
+            });
+        }
+
+        function adicionar() {
+            let campo = document.getElementById("texto");
+            let anotacao = campo.value.trim();
+
+            if (anotacao === "") {
+                return;
+            }
+
+            anotacoes.push(anotacao);
+
+            campo.value = "";
+
+            salvar();
+            mostrar();
+        }
+
+        function remover(indice) {
+            anotacoes.splice(indice, 1);
+
+            salvar();
+            mostrar();
+        }
+
+        mostrar();
+    </script>
+
+</body>
+</html>
