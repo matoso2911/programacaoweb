@@ -1,0 +1,166 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: lightblue;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .calculadora {
+            background-color: white;
+            padding: 20px;
+            border-radius: 10px;
+            width: 300px;
+        }
+
+        h1 {
+            text-align: center;
+            color: navy;
+        }
+
+        #visor {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 15px;
+            margin-bottom: 10px;
+            font-size: 25px;
+            text-align: right;
+        }
+
+        .teclas {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+        }
+
+        button {
+            padding: 18px;
+            font-size: 18px;
+            border: none;
+            border-radius: 5px;
+            background-color: lightgray;
+            cursor: pointer;
+        }
+
+        .operador {
+            background-color: lightblue;
+        }
+        .limpar {
+            background-color: lightcoral;
+        }
+        .igual {
+            background-color: lightgreen;
+        }
+        .mais {
+            grid-row: span 2;
+        }
+        .zero {
+            grid-column: span 2;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="calculadora">
+
+        <h1>Calculadora</h1>
+
+        <input type="text" id="visor" value="0" readonly>
+
+        <div class="teclas">
+
+            <button class="limpar" onclick="limpar()">C</button>
+            <button class="operador" onclick="escolherOperador('/')">÷</button>
+            <button class="operador" onclick="escolherOperador('*')">×</button>
+            <button class="operador" onclick="escolherOperador('-')">−</button>
+
+            <button onclick="adicionarNumero('7')">7</button>
+            <button onclick="adicionarNumero('8')">8</button>
+            <button onclick="adicionarNumero('9')">9</button>
+            <button class="operador mais" onclick="escolherOperador('+')">+</button>
+
+            <button onclick="adicionarNumero('4')">4</button>
+            <button onclick="adicionarNumero('5')">5</button>
+            <button onclick="adicionarNumero('6')">6</button>
+
+            <button onclick="adicionarNumero('1')">1</button>
+            <button onclick="adicionarNumero('2')">2</button>
+            <button onclick="adicionarNumero('3')">3</button>
+
+            <button class="zero" onclick="adicionarNumero('0')">0</button>
+            <button onclick="adicionarDecimal()">.</button>
+            <button class="igual" onclick="calcular()">=</button>
+
+        </div>
+
+    </div>
+
+    <script>
+        let visor = document.getElementById("visor");
+        let primeiroNumero = 0;
+        let operador = "";
+        let limparVisor = false;
+        function adicionarNumero(numero) {
+            if (visor.value === "0" || limparVisor) {
+                visor.value = numero;
+                limparVisor = false;
+            } else {
+                visor.value += numero;
+            }
+        }
+        function adicionarDecimal() {
+            if (limparVisor) {
+                visor.value = "0";
+                limparVisor = false;
+            }
+            if (!visor.value.includes(".")) {
+                visor.value += ".";
+            }
+        }
+        function escolherOperador(op) {
+            primeiroNumero = Number(visor.value);
+            operador = op;
+            limparVisor = true;
+        }
+        function calcular() {
+            let segundoNumero = Number(visor.value);
+            if (operador === "") {
+                return;
+            }
+            if (operador === "/" && segundoNumero === 0) {
+                visor.value = "Erro";
+                operador = "";
+                limparVisor = true;
+                return;
+            }
+            let expressao = primeiroNumero + operador + segundoNumero;
+            try {
+                let resultado = eval(expressao);
+                visor.value = String(resultado);
+            } catch (erro) {
+                visor.value = "Erro";
+            }
+            operador = "";
+            limparVisor = true;
+        }
+        function limpar() {
+            visor.value = "0";
+            primeiroNumero = 0;
+            operador = "";
+            limparVisor = false;
+        }
+    </script>
+</body>
+</html>

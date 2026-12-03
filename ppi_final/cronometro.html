@@ -1,0 +1,106 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Cronômetro</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background-color: lightblue;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .caixa {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            width: 300px;
+        }
+
+        h1 {
+            color: navy;
+        }
+
+        #visor {
+            font-size: 40px;
+            margin: 20px;
+        }
+
+        button {
+            padding: 10px 15px;
+            margin: 5px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .iniciar {
+            background-color: lightgreen;
+        }
+
+        .pausar {
+            background-color: khaki;
+        }
+
+        .zerar {
+            background-color: lightcoral;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="caixa">
+
+        <h1>Cronômetro</h1>
+
+        <div id="visor">00:00</div>
+
+        <button class="iniciar" onclick="iniciar()">Iniciar</button>
+        <button class="pausar" onclick="pausar()">Pausar</button>
+        <button class="zerar" onclick="zerar()">Zerar</button>
+
+    </div>
+
+    <script>
+        let segundos = 0;
+        let intervalo = null;
+
+        function atualizar() {
+            let minutos = Math.floor(segundos / 60);
+            let resto = segundos % 60;
+
+            document.getElementById("visor").textContent =
+                String(minutos).padStart(2, "0") + ":" +
+                String(resto).padStart(2, "0");
+        }
+
+        function iniciar() {
+            if (intervalo === null) {
+                intervalo = setInterval(function() {
+                    segundos++;
+                    atualizar();
+                }, 1000);
+            }
+        }
+
+        function pausar() {
+            clearInterval(intervalo);
+            intervalo = null;
+        }
+
+        function zerar() {
+            pausar();
+            segundos = 0;
+            atualizar();
+        }
+    </script>
+
+</body>
+</html>
